@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bruna Jenifer · Planejamento e Orçamento Público</title>
+<meta name="description" content="Bruna Jenifer, contadora pública e especialista em Planejamento e Orçamento Público Municipal. BJ Consultoria.">
+<link rel="icon" href="img/bussola.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#13261F; --verde-2:#1B352B; --verde-3:#26463A;
+  --off:#F6F3EC; --ouro:#C9A84C; --ouro-esc:#7E6226;
+  --tinta:#1A1A1A; --suave:#5C574C; --linha:#E2D9C6; --raio:18px;
+  --serif:'Lora',Georgia,serif; --sans:'Poppins',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--off);color:var(--tinta);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--serif);color:var(--verde);line-height:1.2;margin:0}
+h2{font-size:clamp(26px,6.5vw,32px);margin-bottom:12px}
+h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 12px}
+.rotulo{font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ouro-esc);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.rotulo::before{content:"";width:26px;height:2px;background:var(--ouro)}
+section{padding:52px 0}
+.escuro{background:var(--verde);color:#E7E2D5}
+.escuro h2,.escuro h3{color:#fff}
+.escuro .rotulo{color:var(--ouro)}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:3px;border-radius:8px}
+.nota{font-size:14px;color:var(--suave)}
+.escuro .nota{color:#BFB8A6}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 22px;border-radius:999px;font:600 15px/1.2 var(--sans);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn-ouro{background:var(--ouro);color:var(--verde)}
+.btn-ouro:hover{background:#d6b862}
+.btn-verde{background:var(--verde);color:#fff}
+.btn-verde:hover{background:var(--verde-2)}
+.btn-linha{border-color:currentColor;background:transparent;color:var(--verde)}
+.escuro .btn-linha{color:#fff}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn-larga{width:100%}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.acoes .btn{flex:1 1 220px}
+
+/* topo */
+header.topo{background:radial-gradient(120% 80% at 50% 0%,var(--verde-3) 0%,var(--verde) 60%);color:#E7E2D5;padding:22px 0 30px;text-align:center}
+.marca{display:inline-flex;align-items:center;gap:10px;font:600 12px/1 var(--sans);letter-spacing:.16em;color:#D9D1BD}
+.marca img{width:34px;height:auto}
+.foto-perfil{width:148px;height:148px;border-radius:50%;margin:26px auto 16px;border:3px solid var(--ouro);overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.foto-perfil img{width:100%;height:100%;object-fit:cover}
+.topo h1{color:#fff;font-size:clamp(32px,9vw,42px)}
+.topo .papel{font:500 14px/1.5 var(--sans);color:var(--ouro);margin:8px 0 12px}
+.topo .contrib{font-size:16px;color:#E7E2D5;max-width:520px;margin:0 auto}
+
+/* menu principal (estilo link da bio) */
+.menu{display:grid;gap:10px;margin-top:24px;text-align:left}
+.menu a,.menu button{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(201,168,76,.35);color:#fff;text-decoration:none;font:inherit;cursor:pointer;text-align:left;min-height:64px;transition:background .15s}
+.menu a:hover,.menu button:hover{background:rgba(255,255,255,.12)}
+.menu .destaque{background:var(--ouro);border-color:var(--ouro);color:var(--verde)}
+.menu .destaque:hover{background:#d6b862}
+.menu .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:rgba(201,168,76,.15)}
+.menu .destaque .ic{background:rgba(19,38,31,.12)}
+.menu svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.menu .ic svg{stroke:var(--ouro)}
+.menu .destaque .ic svg{stroke:var(--verde)}
+.menu strong{display:block;font:600 15px/1.3 var(--sans)}
+.menu small{display:block;font:400 13px/1.35 var(--sans);opacity:.8}
+.menu .seta{margin-left:auto;opacity:.6}
+.selo{display:inline-block;font:600 10px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;background:var(--ouro);color:var(--verde);padding:4px 7px;border-radius:999px;margin-left:6px;vertical-align:2px}
+
+/* frase de destaque */
+.frase{background:var(--off);padding:40px 0 8px;text-align:center}
+.frase blockquote{margin:0;font:500 italic clamp(22px,5.6vw,28px)/1.35 var(--serif);color:var(--verde)}
+.frase blockquote strong{font-style:normal;color:var(--ouro-esc)}
+.frase .linha{width:60px;height:2px;background:var(--ouro);margin:18px auto 0}
+
+/* fotos de seção */
+.foto-sec{border-radius:var(--raio);overflow:hidden;margin:4px 0 22px;box-shadow:0 12px 30px rgba(19,38,31,.15)}
+.foto-sec img{width:100%;height:auto;object-fit:cover}
+.foto-sec.retrato img{aspect-ratio:4/5;object-position:50% 20%}
+.foto-sec.paisagem img{aspect-ratio:3/2;object-position:55% 35%}
+
+/* perfis */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 20px 6px;margin:16px -20px 16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--verde);background:transparent;color:var(--verde);border-radius:999px;padding:10px 16px;font:500 14px/1 var(--sans);cursor:pointer;min-height:44px}
+.chip[aria-selected="true"]{background:var(--verde);color:#fff}
+.painel{background:#fff;border:1px solid var(--linha);border-radius:var(--raio);padding:22px}
+.painel ul{margin:8px 0 14px;padding-left:20px}
+.painel li{margin-bottom:6px}
+
+.lista-temas{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.lista-temas li{background:var(--verde-2);border:1px solid var(--verde-3);color:#F1ECDF;border-radius:999px;padding:8px 13px;font-size:14px}
+
+/* cartão do grupo */
+.cartao-grupo{background:#fff;border:1px solid var(--linha);border-radius:var(--raio);padding:24px;box-shadow:0 10px 30px rgba(19,38,31,.08)}
+.gratis{display:inline-block;background:#E6EFE6;color:#1E4A2C;font:600 12px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:7px 11px;border-radius:999px;margin-bottom:14px}
+
+/* sobre */
+.sobre-grid{display:grid;gap:18px}
+.sobre-grid ul{padding-left:20px;margin:6px 0 0}
+.sobre-grid li{margin-bottom:6px}
+
+/* contato */
+.contatos{display:grid;gap:10px}
+.contatos a{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--linha);border-radius:14px;padding:14px 16px;text-decoration:none;color:inherit}
+.contatos a strong{display:block;color:var(--verde);font-size:15px}
+.contatos a span{font-size:13px;color:var(--suave);overflow-wrap:anywhere}
+.ico{width:40px;height:40px;border-radius:50%;background:var(--verde);display:grid;place-items:center;flex:none}
+.ico svg{width:20px;height:20px;fill:none;stroke:var(--ouro);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+footer{background:var(--verde);color:#BFB8A6;padding:34px 0;font-size:13px;text-align:center}
+footer .rodape-links{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-bottom:14px}
+footer button.link{background:none;border:0;color:#E7E2D5;text-decoration:underline;font:inherit;cursor:pointer;padding:0}
+footer img{width:44px;margin:0 auto 12px}
+
+/* diálogos */
+dialog{border:0;border-radius:20px;padding:0;width:min(560px,calc(100% - 24px));max-height:calc(100% - 24px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(19,38,31,.6)}
+.dlg{padding:24px 22px 26px}
+.dlg-topo{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px}
+.fechar{background:var(--off);border:0;width:40px;height:40px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer;flex:none}
+.campo{margin-top:14px}
+.campo label,.campo legend{display:block;font:600 14px/1.3 var(--sans);color:var(--verde);margin-bottom:6px}
+.campo .opc{font-weight:400;color:var(--suave)}
+input[type=text],input[type=email],input[type=tel],select{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid #CFC5AE;border-radius:12px;font:400 16px var(--sans);background:#fff;color:var(--tinta)}
+input:focus,select:focus{border-color:var(--verde);outline:none;box-shadow:0 0 0 3px rgba(201,168,76,.35)}
+.erro-campo{color:#9B2C1E;font-size:13px;margin-top:4px}
+[aria-invalid="true"]{border-color:#9B2C1E!important}
+fieldset{border:0;padding:0;margin:0}
+.check{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:14px;line-height:1.45}
+.check input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--verde)}
+.caixa-aut{background:var(--off);border-radius:12px;padding:12px 14px;margin-top:16px}
+.caixa-aut p{font-size:13px;color:var(--suave);margin:0 0 6px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.status{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:14px;display:none}
+.status.ok{display:block;background:#E6EFE6;color:#1E4A2C}
+.status.err{display:block;background:#F8E5E1;color:#7A2417}
+.status.info{display:block;background:#F3EBD3;color:#5B4716}
+.privacidade h3{font-size:17px;margin-top:16px}
+.privacidade p,.privacidade li{font-size:14px}
+.link-inline{background:none;border:0;padding:0;color:var(--verde);text-decoration:underline;font:inherit;cursor:pointer}
+
+/* REVISÃO */
+.pendente{display:none}
+body[data-revisao="sim"] .pendente{display:block;border:2px dashed #C98A00;background:#FFF6DC;color:#5B4100;border-radius:10px;padding:10px 12px;font:500 13px/1.45 var(--sans);margin:12px 0;text-align:left}
+body[data-revisao="sim"] .pendente::before{content:"PENDENTE · ";font-weight:700}
+.faixa-revisao{display:none}
+body[data-revisao="sim"] .faixa-revisao{display:block;background:#C98A00;color:#fff;text-align:center;font:600 13px/1.4 var(--sans);padding:8px 12px}
+@media (min-width:720px){.sobre-grid{grid-template-columns:260px 1fr;align-items:start}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-revisao="nao">
+<div class="faixa-revisao" role="note">Versão de revisão: os quadros amarelos marcam o que falta. Eles somem quando o modo revisão for desligado.</div>
+
+<!-- TOPO + MENU PRINCIPAL -->
+<header class="topo">
+  <div class="wrap">
+    <div class="marca"><img src="img/bussola.webp" alt="" width="34" height="36">BJ CONSULTORIA</div>
+    <div class="foto-perfil"><img src="img/perfil.webp" alt="Bruna Jenifer sorrindo, de camisa branca" width="480" height="480"></div>
+    <h1>Bruna Jenifer</h1>
+    <p class="papel">Contadora pública · Planejamento e Orçamento Público</p>
+    <p class="contrib">Ajudo municípios e equipes a conectar planejamento, orçamento e execução, com clareza e segurança técnica.</p>
+
+    <nav class="menu" aria-label="O que você procura">
+      <a class="destaque" href="https://wa.me/5575992284849?text=Ol%C3%A1%2C%20Bruna!%20Vim%20pela%20sua%20p%C3%A1gina%20e%20gostaria%20de%20conversar%20sobre%20uma%20consultoria." target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.9L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg></span>
+        <span><strong>Falar sobre consultoria</strong><small>Prefeituras, Câmaras, autarquias e consultorias contábeis</small></span><span class="seta" aria-hidden="true">›</span>
+      </a>
+      <a href="https://chat.whatsapp.com/BvfUEj4zFw5A23rh1yDtZR" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.3 5 2.6 5 5.8"/></svg></span>
+        <span><strong>Time de Planejadores Públicos <span class="selo">Grátis</span></strong><small>Grupo no WhatsApp</small></span><span class="seta" aria-hidden="true">›</span>
+      </a>
+      <button type="button" data-abrir="materiais">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+        <span><strong>Materiais <span class="selo">Grátis</span></strong><small>Cadastre-se para receber</small></span><span class="seta" aria-hidden="true">›</span>
+      </button>
+      <a href="#aulas">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-4.5"/></svg></span>
+        <span><strong>Aulas, capacitações e palestras</strong><small>Para equipes, instituições e eventos</small></span><span class="seta" aria-hidden="true">›</span>
+      </a>
+      <a href="https://www.youtube.com/@BrunaJenifer-contabilidadepubl" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg></span>
+        <span><strong>Canal no YouTube</strong><small>Aulas e atualizações abertas</small></span><span class="seta" aria-hidden="true">›</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<!-- FRASE DE DESTAQUE -->
+<div class="frase">
+  <div class="wrap">
+    <p class="rotulo" style="justify-content:center">Planejamento Público Inteligente</p>
+    <blockquote>Estudo e aplico, na prática, como <strong>dados, inteligência artificial e reforma tributária</strong> estão transformando o planejamento dos municípios. E compartilho essa leitura nos meus trabalhos e conteúdos.</blockquote>
+    <div class="linha"></div>
+  </div>
+</div>
+
+<main>
+<!-- CONSULTORIA -->
+<section id="atuacao">
+  <div class="wrap">
+    <p class="rotulo">Consultoria e parcerias</p>
+    <h2>Como posso ajudar</h2>
+    <figure class="foto-sec retrato" style="margin-left:0;margin-right:0"><img src="img/consultoria.webp" alt="Bruna Jenifer sentada, de blusa vermelha, sorrindo" loading="lazy" width="800" height="1200"></figure>
+    <p>Escolha o seu perfil. O escopo de cada trabalho é definido a partir da sua demanda.</p>
+
+    <div class="chips" role="tablist" aria-label="Perfil de contratante">
+      <button class="chip" role="tab" aria-selected="true" aria-controls="p-pref" id="t-pref">Prefeituras e secretarias</button>
+      <button class="chip" role="tab" aria-selected="false" aria-controls="p-cam" id="t-cam">Câmaras Municipais</button>
+      <button class="chip" role="tab" aria-selected="false" aria-controls="p-cons" id="t-cons">Consultorias contábeis</button>
+    </div>
+
+    <div class="painel" role="tabpanel" id="p-pref" aria-labelledby="t-pref">
+      <h3>Prefeituras, secretarias e entidades públicas</h3>
+      <ul>
+        <li>Planejamento e orçamento inteligente, orientado para resultados</li>
+        <li>Planejamento para adequação à reforma tributária</li>
+        <li>Orientação e apoio técnico em PPA, LDO e LOA</li>
+        <li>Programas, metas e indicadores conectados ao orçamento</li>
+        <li>Acompanhamento da execução e capacitação das equipes</li>
+      </ul>
+      <a class="btn btn-verde btn-larga" href="https://wa.me/5575992284849?text=Ol%C3%A1%2C%20Bruna!%20Falo%20em%20nome%20de%20um%20munic%C3%ADpio%20e%20gostaria%20de%20conversar%20sobre%20planejamento%20e%20or%C3%A7amento." target="_blank" rel="noopener">Conversar pelo WhatsApp</a>
+    </div>
+    <div class="painel" role="tabpanel" id="p-cam" aria-labelledby="t-cam" hidden>
+      <h3>Câmaras Municipais</h3>
+      <ul>
+        <li>Capacitação para ler e analisar a LOA e os demais instrumentos orçamentários</li>
+        <li>Apoio técnico sobre emendas parlamentares</li>
+        <li>Transparência e acompanhamento da execução</li>
+      </ul>
+      <a class="btn btn-verde btn-larga" href="https://wa.me/5575992284849?text=Ol%C3%A1%2C%20Bruna!%20Falo%20em%20nome%20de%20uma%20C%C3%A2mara%20Municipal%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener">Conversar pelo WhatsApp</a>
+    </div>
+    <div class="painel" role="tabpanel" id="p-cons" aria-labelledby="t-cons" hidden>
+      <h3>Consultorias contábeis que atendem municípios</h3>
+      <ul>
+        <li>Parceria técnica em planejamento e orçamento</li>
+        <li>Apoio em demandas específicas</li>
+        <li>Capacitação de equipes e projetos conjuntos, com papéis definidos</li>
+      </ul>
+      <a class="btn btn-verde btn-larga" href="https://wa.me/5575992284849?text=Ol%C3%A1%2C%20Bruna!%20Sou%20de%20uma%20consultoria%20cont%C3%A1bil%20e%20gostaria%20de%20conversar%20sobre%20parceria." target="_blank" rel="noopener">Conversar sobre parceria</a>
+    </div>
+  </div>
+</section>
+
+<!-- AULAS -->
+<section id="aulas" class="escuro">
+  <div class="wrap">
+    <p class="rotulo">Aulas, capacitações e palestras</p>
+    <h2>Para equipes, instituições e eventos</h2>
+    <figure class="foto-sec paisagem" style="margin-left:0;margin-right:0"><img src="img/palestra.webp" alt="Bruna Jenifer falando ao microfone durante uma palestra" loading="lazy" width="1200" height="800"></figure>
+    <p>Aulas convidadas, capacitações, oficinas práticas e palestras, presenciais ou on-line.</p>
+    <ul class="lista-temas" aria-label="Temas">
+      <li>PPA, LDO e LOA</li>
+      <li>Execução orçamentária e financeira</li>
+      <li>Encerramento do exercício</li>
+      <li>Receita e despesa pública</li>
+      <li>Emendas parlamentares e transparência</li>
+      <li>Reforma tributária na ótica municipal</li>
+      <li>Inteligência artificial aplicada ao planejamento, orçamento e contabilidade pública</li>
+    </ul>
+    <p style="margin-top:20px">Para pedir uma proposta, conte o público, o tema, o formato, a data e a carga horária.</p>
+    <div class="acoes">
+      <a class="btn btn-ouro" href="https://wa.me/5575992284849?text=Ol%C3%A1%2C%20Bruna!%20Gostaria%20de%20uma%20proposta%20de%20aula%2Fcapacita%C3%A7%C3%A3o.%0A%0AP%C3%BAblico%3A%20%0ATema%3A%20%0AFormato%20(presencial%20ou%20on-line)%3A%20%0AData%20ou%20per%C3%ADodo%3A%20%0ACarga%20hor%C3%A1ria%3A%20%0ACidade%2FUF%3A%20" target="_blank" rel="noopener">Pedir proposta pelo WhatsApp</a>
+      <button class="btn btn-linha" type="button" data-abrir="aulas">Avise-me sobre aulas abertas</button>
+    </div>
+  </div>
+</section>
+
+<!-- GRUPO -->
+<section id="grupo">
+  <div class="wrap">
+    <div class="cartao-grupo">
+      <span class="gratis">Gratuito</span>
+      <h2>Venha fazer parte do Time de Planejadores Públicos</h2>
+      <p>Um grupo no WhatsApp para quem trabalha com planejamento e orçamento público. Lá eu compartilho as atualizações sobre normas e prazos, com a minha leitura do que muda na prática, e a gente troca experiências.</p>
+      <p class="nota">Ao tocar no botão, você envia o pedido de entrada pelo próprio WhatsApp e eu aprovo a participação.</p>
+      <a class="btn btn-verde btn-larga" href="https://chat.whatsapp.com/BvfUEj4zFw5A23rh1yDtZR" target="_blank" rel="noopener">Quero participar</a>
+    </div>
+  </div>
+</section>
+
+<!-- MATERIAIS -->
+<section id="materiais" style="padding-top:0">
+  <div class="wrap">
+    <div class="cartao-grupo">
+      <span class="gratis">Gratuito</span>
+      <h2>Materiais de apoio</h2>
+      <p>Materiais práticos de planejamento, orçamento e contabilidade pública. Deixe seu cadastro para receber o acesso assim que forem publicados.</p>
+      <button class="btn btn-verde btn-larga" type="button" data-abrir="materiais">Quero receber os materiais</button>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre" class="escuro">
+  <div class="wrap">
+    <p class="rotulo">Sobre mim</p>
+    <div class="sobre-grid">
+      <figure class="foto-sec retrato" style="margin:0"><img src="img/sobre.webp" alt="Bruna Jenifer com uma xícara de café, trabalhando ao notebook" loading="lazy" width="800" height="1200"></figure>
+      <div>
+        <h2>Quem está por trás da BJ Consultoria</h2>
+        <p>Sou contadora pública, com 12 anos de atuação no setor público, a maior parte deles na coordenação do planejamento e orçamento de diversos municípios da Bahia. Hoje estou à frente da BJ Consultoria, em Feira de Santana.</p>
+        <ul>
+          <li>Bacharel pela UNEB</li>
+          <li>Especialista em Contabilidade e Orçamento Público pela FAMEESP</li>
+          <li>Membro da Comissão de Contabilidade Aplicada ao Setor Público do CRC-BA</li>
+          <li>Professora convidada no MBA em Controle Interno da Unievo, com aula sobre encerramento do exercício</li>
+          <li>Convidada do programa "Gestão Pública em Debate", da TV Uninter</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="wrap">
+    <p class="rotulo">Contato</p>
+    <h2>Vamos conversar</h2>
+    <p>Para propostas de trabalho, o caminho mais rápido é o WhatsApp.</p>
+    <div class="contatos">
+      <a href="https://wa.me/5575992284849" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.9L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg></span>
+        <span><strong>WhatsApp</strong><span>(75) 9 9228-4849</span></span>
+      </a>
+      <a href="mailto:bruna.consultoriacontabil@hotmail.com">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+        <span><strong>E-mail</strong><span>bruna.consultoriacontabil@hotmail.com</span></span>
+      </a>
+      <a href="https://www.linkedin.com/in/bruna-jenifer-pereira-7a5917207" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></span>
+        <span><strong>LinkedIn</strong><span>Bruna Jenifer Pereira</span></span>
+      </a>
+      <a href="https://www.instagram.com/brunajenifer.pop/" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></svg></span>
+        <span><strong>Instagram</strong><span>@brunajenifer.pop</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="img/bussola.webp" alt="" width="44" height="46">
+    <div class="rodape-links">
+      <button class="link" type="button" data-dialogo="dlg-privacidade">Aviso de privacidade</button>
+      <button class="link" type="button" data-dialogo="dlg-retirar">Retirar autorização de comunicações</button>
+    </div>
+    <p>BJ Consultoria · Bruna Jenifer Pereira Martins Consultoria e Assessoria Contábil Ltda · CNPJ 64.467.184/0001-87 · Feira de Santana, BA</p>
+    <p style="color:var(--ouro);margin:0">Encontre a direção certa para a sua gestão.</p>
+  </div>
+</footer>
+
+<!-- CADASTRO (materiais e aulas) -->
+<dialog id="dlg-cadastro" aria-labelledby="cad-titulo">
+  <form class="dlg" id="form-cadastro" novalidate>
+    <div class="dlg-topo">
+      <div>
+        <p class="rotulo" id="cad-rotulo" style="margin-bottom:8px">Cadastro</p>
+        <h2 id="cad-titulo" style="font-size:24px">Cadastro</h2>
+      </div>
+      <button class="fechar" type="button" data-fechar aria-label="Fechar">×</button>
+    </div>
+    <p id="cad-intro" class="nota" style="margin-top:6px"></p>
+    <p id="cad-prefill" class="nota" hidden>Seus dados já estão preenchidos. Confira e envie.</p>
+
+    <div class="campo"><label for="f-nome">Nome</label>
+      <input type="text" id="f-nome" name="nome" autocomplete="name" required maxlength="120">
+      <div class="erro-campo" id="e-nome"></div></div>
+    <div class="campo"><label for="f-email">E-mail</label>
+      <input type="email" id="f-email" name="email" autocomplete="email" required maxlength="160">
+      <div class="erro-campo" id="e-email"></div></div>
+    <div class="campo"><label for="f-whats">WhatsApp com DDD <span class="opc">(opcional)</span></label>
+      <input type="tel" id="f-whats" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="(75) 9 0000-0000" maxlength="20">
+      <div class="erro-campo" id="e-whats"></div></div>
+    <div class="campo"><label for="f-perfil">Perfil profissional</label>
+      <select id="f-perfil" name="perfil" required>
+        <option value="">Selecione</option>
+        <optgroup label="Poder Executivo">
+          <option>Gestão municipal (prefeito, vice ou secretário)</option>
+          <option>Equipe técnica de planejamento e orçamento</option>
+          <option>Equipe técnica de contabilidade pública</option>
+          <option>Controle interno</option>
+          <option>Equipe técnica de autarquia, fundação ou consórcio</option>
+        </optgroup>
+        <optgroup label="Poder Legislativo">
+          <option>Vereador(a)</option>
+          <option>Equipe técnica da Câmara Municipal</option>
+        </optgroup>
+        <optgroup label="Judiciário e órgãos de controle">
+          <option>Poder Judiciário, Ministério Público ou Tribunal de Contas</option>
+        </optgroup>
+        <optgroup label="Outros">
+          <option>Consultoria contábil</option>
+          <option>Estudante</option>
+          <option>Outro</option>
+        </optgroup>
+      </select>
+      <div class="erro-campo" id="e-perfil"></div></div>
+    <div class="campo"><label for="f-inst">Instituição <span class="opc">(opcional)</span></label>
+      <input type="text" id="f-inst" name="instituicao" autocomplete="organization" maxlength="160"></div>
+    <div class="campo"><label for="f-mun">Município/UF <span class="opc">(opcional)</span></label>
+      <input type="text" id="f-mun" name="municipio_uf" placeholder="Ex.: Feira de Santana/BA" maxlength="80"></div>
+
+    <fieldset class="campo" id="extras"><legend>Também tenho interesse em <span class="opc">(opcional)</span></legend>
+      <label class="check"><input type="checkbox" name="interesse_extra" value="materiais"> Materiais gratuitos</label>
+      <label class="check"><input type="checkbox" name="interesse_extra" value="aulas"> Avisos de aulas abertas</label>
+    </fieldset>
+
+    <div class="caixa-aut">
+      <p>Seus dados serão usados para atender este pedido. As opções abaixo são opcionais e não mudam o atendimento.</p>
+      <label class="check"><input type="checkbox" name="aut_email" value="sim"> Quero receber por e-mail conteúdos, avisos de aulas e ofertas de serviços e capacitações de Bruna Jenifer / BJ Consultoria.</label>
+      <label class="check"><input type="checkbox" name="aut_whatsapp" value="sim"> Quero receber essas comunicações pelo WhatsApp.</label>
+      <p style="margin-top:6px">Leia o <button type="button" class="link-inline" data-dialogo="dlg-privacidade">aviso de privacidade</button>.</p>
+    </div>
+
+    <div class="hp" aria-hidden="true"><label>Não preencha <input type="text" name="site" tabindex="-1" autocomplete="off"></label></div>
+    <div class="status" id="cad-status" role="status" aria-live="polite"></div>
+    <div class="acoes" id="cad-acoes"><button class="btn btn-verde" type="submit" id="cad-enviar">Enviar</button></div>
+    <div class="acoes" id="cad-depois" hidden></div>
+  </form>
+</dialog>
+
+<!-- RETIRAR AUTORIZAÇÃO -->
+<dialog id="dlg-retirar" aria-labelledby="ret-titulo">
+  <form class="dlg" id="form-retirar" novalidate>
+    <div class="dlg-topo">
+      <h2 id="ret-titulo" style="font-size:24px">Retirar autorização</h2>
+      <button class="fechar" type="button" data-fechar aria-label="Fechar">×</button>
+    </div>
+    <p class="nota">Informe o e-mail usado no cadastro e o canal pelo qual não quer mais receber comunicações.</p>
+    <div class="campo"><label for="r-email">E-mail</label>
+      <input type="email" id="r-email" name="email" autocomplete="email" required maxlength="160">
+      <div class="erro-campo" id="e-remail"></div></div>
+    <fieldset class="campo"><legend>Parar de receber por</legend>
+      <label class="check"><input type="checkbox" name="canal" value="email" checked> E-mail</label>
+      <label class="check"><input type="checkbox" name="canal" value="whatsapp" checked> WhatsApp</label>
+      <div class="erro-campo" id="e-canal"></div>
+    </fieldset>
+    <div class="hp" aria-hidden="true"><label>Não preencha <input type="text" name="site" tabindex="-1" autocomplete="off"></label></div>
+    <div class="status" id="ret-status" role="status" aria-live="polite"></div>
+    <div class="acoes"><button class="btn btn-verde" type="submit" id="ret-enviar">Confirmar</button></div>
+    <p class="nota" style="margin-top:14px">Para acessar, corrigir ou excluir seus dados, escreva para bruna.consultoriacontabil@hotmail.com.</p>
+  </form>
+</dialog>
+
+<!-- AVISO DE PRIVACIDADE -->
+<dialog id="dlg-privacidade" aria-labelledby="priv-titulo">
+  <div class="dlg privacidade">
+    <div class="dlg-topo">
+      <h2 id="priv-titulo" style="font-size:24px">Aviso de privacidade</h2>
+      <button class="fechar" type="button" data-fechar aria-label="Fechar">×</button>
+    </div>
+    <p class="nota">Versão <span class="versao-aviso"></span></p>
+    <h3>Quem é o responsável</h3>
+    <p>Bruna Jenifer Pereira Martins Consultoria e Assessoria Contábil Ltda (BJ Consultoria), CNPJ 64.467.184/0001-87, Feira de Santana/BA. Contato: bruna.consultoriacontabil@hotmail.com.</p>
+    <h3>Para que usamos os dados</h3>
+    <ul>
+      <li>Atender o que você pediu: enviar os materiais ou registrar seu interesse em aulas.</li>
+      <li>Somente se você marcar as autorizações: enviar conteúdos, avisos de aulas e ofertas de serviços e capacitações, pelo canal escolhido.</li>
+    </ul>
+    <h3>Quais dados</h3>
+    <p>Nome e e-mail (obrigatórios); WhatsApp, instituição e município/UF (opcionais); perfil profissional; o interesse que levou ao cadastro e as autorizações escolhidas, com data, origem e versão deste aviso. Não pedimos CPF nem endereço.</p>
+    <h3>Onde ficam guardados</h3>
+    <p>Em uma planilha privada do Google, acessível apenas pela responsável. O envio do formulário passa pelo Google Apps Script. O grupo Time de Planejadores Públicos funciona no WhatsApp, da Meta, e segue as regras desse aplicativo. Esta página é hospedada no GitHub Pages (GitHub), que pode registrar dados técnicos de acesso, como o endereço IP, por motivos de segurança.</p>
+    <h3>Por quanto tempo</h3>
+    <p>Mantemos os dados enquanto forem necessários para a finalidade do seu cadastro. As autorizações de comunicação valem até você retirá-las. Cadastros sem nenhuma interação por 24 meses são revisados e excluídos, salvo quando a lei exigir guardá-los por mais tempo.</p>
+    <h3>Seus direitos</h3>
+    <p>Você pode pedir acesso, correção ou exclusão dos seus dados pelo e-mail acima. Pode também retirar a autorização de comunicações a qualquer momento, pelo link "Retirar autorização" no rodapé ou pelo mesmo e-mail. Depois disso, não enviamos mais comunicações comerciais pelo canal retirado.</p>
+  </div>
+</dialog>
+
+<script>
+/* =========================== CONFIGURAÇÃO =========================== */
+const CONFIG = {
+  ENDPOINT: "https://script.google.com/macros/s/AKfycbwuh6xpNOjRe1nU7pJ71-wMrr5Pv_DswcQ_Z4yC088xAx0E8drowbvhipeQBPRNbgQ9lQ/exec",   // URL do Apps Script publicado (ver LEIA-ME). Vazio = formulário desativado, sem simular envio.
+  VERSAO_AVISO: "v1-2026-11-11",
+  YOUTUBE: "https://www.youtube.com/@BrunaJenifer-contabilidadepubl"
+};
+/* ==================================================================== */
+document.querySelectorAll('.versao-aviso').forEach(el => el.textContent = CONFIG.VERSAO_AVISO);
+
+const tabs = [...document.querySelectorAll('.chip')];
+tabs.forEach(t => t.addEventListener('click', () => {
+  tabs.forEach(x => { x.setAttribute('aria-selected', x === t); document.getElementById(x.getAttribute('aria-controls')).hidden = x !== t; });
+}));
+
+function abrirDialogo(id){ const d = document.getElementById(id); if (!d.open) d.showModal(); }
+document.querySelectorAll('[data-dialogo]').forEach(b => b.addEventListener('click', () => abrirDialogo(b.dataset.dialogo)));
+document.querySelectorAll('[data-fechar]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
+document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+
+const TEXTOS = {
+  materiais: { rot: 'Materiais gratuitos', tit: 'Receber os materiais', intro: 'Com o cadastro, você recebe o acesso aos materiais no e-mail informado assim que forem publicados.' },
+  aulas:     { rot: 'Aulas abertas', tit: 'Avise-me sobre aulas', intro: 'Registre seu interesse em aulas e atualizações sobre planejamento e orçamento público.' }
+};
+const form = document.getElementById('form-cadastro');
+const st = document.getElementById('cad-status');
+const btnEnviar = document.getElementById('cad-enviar');
+let origem = 'materiais', abertoEm = 0, ultimosDados = null; // dados só na memória desta visita
+
+function abrirCadastro(tipo){
+  origem = tipo; const t = TEXTOS[tipo];
+  document.getElementById('cad-rotulo').textContent = t.rot;
+  document.getElementById('cad-titulo').textContent = t.tit;
+  document.getElementById('cad-intro').textContent = t.intro;
+  form.querySelectorAll('input[name=interesse_extra]').forEach(c => { const l = c.closest('label'); l.hidden = c.value === tipo; if (c.value === tipo) c.checked = false; });
+  st.className = 'status'; st.textContent = '';
+  document.getElementById('cad-depois').hidden = true; document.getElementById('cad-acoes').hidden = false;
+  limparErros();
+  if (ultimosDados) {
+    for (const [k, v] of Object.entries(ultimosDados)) { const el = form.elements[k]; if (el) el.value = v; }
+    document.getElementById('cad-prefill').hidden = false;
+  }
+  if (!CONFIG.ENDPOINT) {
+    btnEnviar.disabled = true; st.className = 'status info';
+    st.textContent = 'O cadastro ainda está em configuração e não envia dados. Enquanto isso, fale com Bruna pelo WhatsApp (75) 9 9228-4849.';
+  } else btnEnviar.disabled = false;
+  abertoEm = Date.now();
+  abrirDialogo('dlg-cadastro');
+}
+document.querySelectorAll('[data-abrir]').forEach(b => b.addEventListener('click', () => abrirCadastro(b.dataset.abrir)));
+
+form.querySelectorAll('input,select').forEach(el => el.addEventListener('input', () => {
+  if (el.getAttribute('aria-invalid') === 'true') { el.removeAttribute('aria-invalid'); const e = el.closest('.campo')?.querySelector('.erro-campo'); if (e) e.textContent = ''; }
+}));
+function erro(id, campo, msg){ document.getElementById(id).textContent = msg; if (campo) campo.setAttribute('aria-invalid','true'); }
+function limparErros(){ form.querySelectorAll('.erro-campo').forEach(e => e.textContent=''); form.querySelectorAll('[aria-invalid]').forEach(e => e.removeAttribute('aria-invalid')); }
+const soDigitos = s => (s||'').replace(/\D/g,'');
+const emailOk = s => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s);
+
+function validar(){
+  limparErros(); let ok = true; const f = form.elements;
+  if (f.nome.value.trim().length < 3) { erro('e-nome', f.nome, 'Informe seu nome.'); ok = false; }
+  if (!emailOk(f.email.value.trim())) { erro('e-email', f.email, 'Informe um e-mail válido.'); ok = false; }
+  const w = soDigitos(f.whatsapp.value);
+  if (w && (w.length < 10 || w.length > 13)) { erro('e-whats', f.whatsapp, 'Confira o número: DDD + telefone.'); ok = false; }
+  if (!f.perfil.value) { erro('e-perfil', f.perfil, 'Selecione seu perfil.'); ok = false; }
+  if (!ok) form.querySelector('[aria-invalid="true"]').focus();
+  return ok;
+}
+
+async function postar(payload){
+  const r = await fetch(CONFIG.ENDPOINT, { method:'POST', body: JSON.stringify(payload) }); // text/plain: sem preflight
+  if (!r.ok) throw new Error('http');
+  const j = await r.json();
+  if (!j || j.ok !== true) throw new Error(j && j.erro ? j.erro : 'falha');
+  return j;
+}
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!CONFIG.ENDPOINT || !validar()) return;
+  const f = form.elements;
+  const extras = [...form.querySelectorAll('input[name=interesse_extra]:checked')].map(c => c.value);
+  const payload = {
+    acao: 'cadastro', origem, interesses_extra: extras,
+    nome: f.nome.value.trim(), email: f.email.value.trim().toLowerCase(), whatsapp: soDigitos(f.whatsapp.value),
+    perfil: f.perfil.value, instituicao: f.instituicao.value.trim(), municipio_uf: f.municipio_uf.value.trim(),
+    aut_email: f.aut_email.checked, aut_whatsapp: f.aut_whatsapp.checked,
+    versao_aviso: CONFIG.VERSAO_AVISO, site: f.site.value, tempo_ms: Date.now() - abertoEm
+  };
+  btnEnviar.disabled = true; btnEnviar.textContent = 'Enviando…';
+  st.className = 'status info'; st.textContent = 'Enviando seu cadastro…';
+  try {
+    await postar(payload);
+    ultimosDados = { nome: payload.nome, email: payload.email, whatsapp: f.whatsapp.value, perfil: payload.perfil, instituicao: payload.instituicao, municipio_uf: payload.municipio_uf };
+    st.className = 'status ok';
+    const depois = document.getElementById('cad-depois'); depois.innerHTML = '';
+    if (origem === 'aulas') {
+      st.textContent = 'Interesse registrado. As aulas abertas ficam no canal do YouTube. A inscrição no canal é feita por você, lá no YouTube.';
+      depois.innerHTML = '<a class="btn btn-ouro" target="_blank" rel="noopener" href="'+CONFIG.YOUTUBE+'">Abrir o canal no YouTube</a>';
+    } else st.textContent = 'Cadastro registrado. Assim que os materiais forem publicados, o acesso será enviado para o e-mail informado.';
+    document.getElementById('cad-acoes').hidden = true; depois.hidden = false;
+    depois.insertAdjacentHTML('beforeend','<button class="btn btn-linha" type="button" onclick="this.closest(\'dialog\').close()">Fechar</button>');
+  } catch (err) {
+    st.className = 'status err';
+    st.textContent = err.message === 'espere' ? 'Você acabou de enviar um cadastro. Aguarde alguns segundos e tente de novo.'
+      : 'Não foi possível salvar agora. Nada foi registrado. Tente de novo em instantes ou fale pelo WhatsApp (75) 9 9228-4849.';
+  } finally { btnEnviar.disabled = false; btnEnviar.textContent = 'Enviar'; }
+});
+
+const formR = document.getElementById('form-retirar'), stR = document.getElementById('ret-status'), btnR = document.getElementById('ret-enviar');
+document.querySelectorAll('[data-dialogo="dlg-retirar"]').forEach(b => b.addEventListener('click', () => {
+  stR.className = 'status'; stR.textContent = '';
+  if (!CONFIG.ENDPOINT) { btnR.disabled = true; stR.className = 'status info'; stR.textContent = 'Este formulário ainda está em configuração. Para retirar sua autorização agora, escreva para bruna.consultoriacontabil@hotmail.com.'; }
+}));
+formR.addEventListener('submit', async e => {
+  e.preventDefault(); if (!CONFIG.ENDPOINT) return;
+  document.getElementById('e-remail').textContent = ''; document.getElementById('e-canal').textContent = '';
+  const email = formR.elements.email.value.trim().toLowerCase();
+  const canais = [...formR.querySelectorAll('input[name=canal]:checked')].map(c => c.value);
+  if (!emailOk(email)) { document.getElementById('e-remail').textContent = 'Informe um e-mail válido.'; formR.elements.email.focus(); return; }
+  if (!canais.length) { document.getElementById('e-canal').textContent = 'Escolha pelo menos um canal.'; return; }
+  btnR.disabled = true; stR.className = 'status info'; stR.textContent = 'Enviando…';
+  try {
+    await postar({ acao:'retirar', email, canais, versao_aviso: CONFIG.VERSAO_AVISO, site: formR.elements.site.value });
+    stR.className = 'status ok'; stR.textContent = 'Pronto. Se este e-mail estiver na base, a autorização foi retirada e você não receberá mais comunicações comerciais pelo canal escolhido.';
+  } catch { stR.className = 'status err'; stR.textContent = 'Não foi possível registrar agora. Tente de novo ou escreva para bruna.consultoriacontabil@hotmail.com.'; }
+  finally { btnR.disabled = false; }
+});
+</script>
+</body>
+</html>

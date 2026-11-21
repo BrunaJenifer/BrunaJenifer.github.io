@@ -58,6 +58,7 @@ header.topo{background:radial-gradient(120% 80% at 50% 0%,var(--verde-3) 0%,var(
 .topo h1{color:#fff;font-size:clamp(32px,9vw,42px)}
 .topo .papel{font:500 14px/1.5 var(--sans);color:var(--ouro);margin:8px 0 12px}
 .topo .contrib{font-size:16px;color:#E7E2D5;max-width:520px;margin:0 auto}
+.topo .contrib strong{display:block;font-family:var(--serif);font-size:20px;line-height:1.35;color:#fff;font-weight:600;margin-bottom:6px}
 
 /* menu principal (estilo link da bio) */
 .menu{display:grid;gap:10px;margin-top:24px;text-align:left}
@@ -168,24 +169,24 @@ body[data-revisao="sim"] .faixa-revisao{display:block;background:#C98A00;color:#
     <div class="foto-perfil"><img src="img/perfil.webp" alt="Bruna Jenifer sorrindo, de camisa branca" width="480" height="480"></div>
     <h1>Bruna Jenifer</h1>
     <p class="papel">Contadora pública · Planejamento e Orçamento Público</p>
-    <p class="contrib">Ajudo municípios e equipes a conectar planejamento, orçamento e execução, com clareza e segurança técnica.</p>
+    <p class="contrib"><strong>O futuro da gestão pública começa no planejamento.</strong><br>Ajudo municípios, Câmaras e equipes a transformar o orçamento em decisão.</p>
 
     <nav class="menu" aria-label="O que você procura">
-      <a class="destaque" href="https://wa.me/5575992284849?text=Ol%C3%A1%2C%20Bruna!%20Vim%20pela%20sua%20p%C3%A1gina%20e%20gostaria%20de%20conversar%20sobre%20uma%20consultoria." target="_blank" rel="noopener">
-        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.9L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg></span>
-        <span><strong>Falar sobre consultoria</strong><small>Prefeituras, Câmaras, autarquias e consultorias contábeis</small></span><span class="seta" aria-hidden="true">›</span>
-      </a>
+      <button class="destaque" type="button" data-abrir="materiais">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+        <span><strong>Checklist da virada do exercício <span class="selo">Grátis</span></strong><small>Para conferir antes de fechar o ano · baixe agora</small></span><span class="seta" aria-hidden="true">›</span>
+      </button>
       <a href="https://chat.whatsapp.com/BvfUEj4zFw5A23rh1yDtZR" target="_blank" rel="noopener">
         <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.3 5 2.6 5 5.8"/></svg></span>
         <span><strong>Time de Planejadores Públicos <span class="selo">Grátis</span></strong><small>Grupo no WhatsApp</small></span><span class="seta" aria-hidden="true">›</span>
       </a>
-      <button type="button" data-abrir="materiais">
-        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-        <span><strong>Materiais <span class="selo">Grátis</span></strong><small>Cadastre-se para receber</small></span><span class="seta" aria-hidden="true">›</span>
-      </button>
       <a href="#aulas">
         <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-4.5"/></svg></span>
         <span><strong>Aulas, capacitações e palestras</strong><small>Para equipes, instituições e eventos</small></span><span class="seta" aria-hidden="true">›</span>
+      </a>
+      <a href="https://wa.me/5575992284849?text=Ol%C3%A1%2C%20Bruna!%20Vim%20pela%20sua%20p%C3%A1gina%20e%20gostaria%20de%20conversar%20sobre%20uma%20consultoria." target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.9L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg></span>
+        <span><strong>Falar sobre consultoria</strong><small>Prefeituras, Câmaras, autarquias e consultorias contábeis</small></span><span class="seta" aria-hidden="true">›</span>
       </a>
       <a href="https://www.youtube.com/@BrunaJenifer-contabilidadepubl" target="_blank" rel="noopener">
         <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg></span>
@@ -293,9 +294,9 @@ body[data-revisao="sim"] .faixa-revisao{display:block;background:#C98A00;color:#
   <div class="wrap">
     <div class="cartao-grupo">
       <span class="gratis">Gratuito</span>
-      <h2>Materiais de apoio</h2>
-      <p>Materiais práticos de planejamento, orçamento e contabilidade pública. Deixe seu cadastro para receber o acesso assim que forem publicados.</p>
-      <button class="btn btn-verde btn-larga" type="button" data-abrir="materiais">Quero receber os materiais</button>
+      <h2>Checklist da virada do exercício</h2>
+      <p>O que conferir no planejamento, no orçamento e na contabilidade antes de fechar o ano. Faça o cadastro e baixe na hora.</p>
+      <button class="btn btn-verde btn-larga" type="button" data-abrir="materiais">Quero o checklist</button>
     </div>
   </div>
 </section>
@@ -308,11 +309,12 @@ body[data-revisao="sim"] .faixa-revisao{display:block;background:#C98A00;color:#
       <figure class="foto-sec retrato" style="margin:0"><img src="img/sobre.webp" alt="Bruna Jenifer com uma xícara de café, trabalhando ao notebook" loading="lazy" width="800" height="1200"></figure>
       <div>
         <h2>Quem está por trás da BJ Consultoria</h2>
-        <p>Sou contadora pública, com 12 anos de atuação no setor público, a maior parte deles na coordenação do planejamento e orçamento de diversos municípios da Bahia. Hoje estou à frente da BJ Consultoria, em Feira de Santana.</p>
+        <p>Sou contadora pública, com 12 anos de atuação no setor público, a maior parte deles na consultoria em planejamento e orçamento público, em vários municípios da Bahia. Hoje estou à frente da BJ Consultoria, em Feira de Santana.</p>
         <ul>
           <li>Bacharel pela UNEB</li>
           <li>Especialista em Contabilidade e Orçamento Público pela FAMEESP</li>
           <li>Membro da Comissão de Contabilidade Aplicada ao Setor Público do CRC-BA</li>
+          <li>Conduziu o PPA participativo com a juventude de Marcionílio Souza, destaque no portal da CNM</li>
           <li>Professora convidada no MBA em Controle Interno da Unievo, com aula sobre encerramento do exercício</li>
           <li>Convidada do programa "Gestão Pública em Debate", da TV Uninter</li>
         </ul>
@@ -413,7 +415,7 @@ body[data-revisao="sim"] .faixa-revisao{display:block;background:#C98A00;color:#
       <input type="text" id="f-mun" name="municipio_uf" placeholder="Ex.: Feira de Santana/BA" maxlength="80"></div>
 
     <fieldset class="campo" id="extras"><legend>Também tenho interesse em <span class="opc">(opcional)</span></legend>
-      <label class="check"><input type="checkbox" name="interesse_extra" value="materiais"> Materiais gratuitos</label>
+      <label class="check"><input type="checkbox" name="interesse_extra" value="materiais"> Outros materiais gratuitos</label>
       <label class="check"><input type="checkbox" name="interesse_extra" value="aulas"> Avisos de aulas abertas</label>
     </fieldset>
 
@@ -485,7 +487,8 @@ body[data-revisao="sim"] .faixa-revisao{display:block;background:#C98A00;color:#
 const CONFIG = {
   ENDPOINT: "https://script.google.com/macros/s/AKfycbwuh6xpNOjRe1nU7pJ71-wMrr5Pv_DswcQ_Z4yC088xAx0E8drowbvhipeQBPRNbgQ9lQ/exec",   // URL do Apps Script publicado (ver LEIA-ME). Vazio = formulário desativado, sem simular envio.
   VERSAO_AVISO: "v1-2026-11-11",
-  YOUTUBE: "https://www.youtube.com/@BrunaJenifer-contabilidadepubl"
+  YOUTUBE: "https://www.youtube.com/@BrunaJenifer-contabilidadepubl",
+  CHECKLIST: "https://drive.google.com/file/d/141_oUW2r4q2s7c3a3l4gCaZR1EYDSV3-/view"
 };
 /* ==================================================================== */
 document.querySelectorAll('.versao-aviso').forEach(el => el.textContent = CONFIG.VERSAO_AVISO);
@@ -501,7 +504,7 @@ document.querySelectorAll('[data-fechar]').forEach(b => b.addEventListener('clic
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
 
 const TEXTOS = {
-  materiais: { rot: 'Materiais gratuitos', tit: 'Receber os materiais', intro: 'Com o cadastro, você recebe o acesso aos materiais no e-mail informado assim que forem publicados.' },
+  materiais: { rot: 'Checklist gratuito', tit: 'Checklist da virada do exercício', intro: 'Preencha o cadastro e baixe o checklist na hora.' },
   aulas:     { rot: 'Aulas abertas', tit: 'Avise-me sobre aulas', intro: 'Registre seu interesse em aulas e atualizações sobre planejamento e orçamento público.' }
 };
 const form = document.getElementById('form-cadastro');
@@ -580,7 +583,10 @@ form.addEventListener('submit', async e => {
     if (origem === 'aulas') {
       st.textContent = 'Interesse registrado. As aulas abertas ficam no canal do YouTube. A inscrição no canal é feita por você, lá no YouTube.';
       depois.innerHTML = '<a class="btn btn-ouro" target="_blank" rel="noopener" href="'+CONFIG.YOUTUBE+'">Abrir o canal no YouTube</a>';
-    } else st.textContent = 'Cadastro registrado. Assim que os materiais forem publicados, o acesso será enviado para o e-mail informado.';
+    } else {
+      st.textContent = 'Pronto! Seu checklist está liberado.';
+      depois.innerHTML = '<a class="btn btn-ouro" target="_blank" rel="noopener" href="'+CONFIG.CHECKLIST+'">Baixar o checklist</a>';
+    }
     document.getElementById('cad-acoes').hidden = true; depois.hidden = false;
     depois.insertAdjacentHTML('beforeend','<button class="btn btn-linha" type="button" onclick="this.closest(\'dialog\').close()">Fechar</button>');
   } catch (err) {

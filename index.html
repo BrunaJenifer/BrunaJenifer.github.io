@@ -176,6 +176,10 @@ body[data-revisao="sim"] .faixa-revisao{display:block;background:#C98A00;color:#
         <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
         <span><strong>Checklist da virada do exercício <span class="selo">Grátis</span></strong><small>Para conferir antes de fechar o ano · baixe agora</small></span><span class="seta" aria-hidden="true">›</span>
       </button>
+      <button class="destaque" type="button" data-abrir="aula_aberta">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg></span>
+        <span><strong>Aula aberta · 07/12 às 19h <span class="selo">Grátis</span></strong><small>Ao vivo no YouTube · faça sua inscrição</small></span><span class="seta" aria-hidden="true">›</span>
+      </button>
       <a href="https://chat.whatsapp.com/BvfUEj4zFw5A23rh1yDtZR" target="_blank" rel="noopener">
         <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.3 5 2.6 5 5.8"/></svg></span>
         <span><strong>Time de Planejadores Públicos <span class="selo">Grátis</span></strong><small>Grupo no WhatsApp</small></span><span class="seta" aria-hidden="true">›</span>
@@ -417,6 +421,7 @@ body[data-revisao="sim"] .faixa-revisao{display:block;background:#C98A00;color:#
     <fieldset class="campo" id="extras"><legend>Também tenho interesse em <span class="opc">(opcional)</span></legend>
       <label class="check"><input type="checkbox" name="interesse_extra" value="materiais"> Outros materiais gratuitos</label>
       <label class="check"><input type="checkbox" name="interesse_extra" value="aulas"> Avisos de aulas abertas</label>
+      <label class="check"><input type="checkbox" name="interesse_extra" value="lista_curso"> Lista de espera do curso de encerramento do exercício (previsto para 15 e 16/12), com prioridade nas inscrições</label>
     </fieldset>
 
     <div class="caixa-aut">
@@ -488,7 +493,8 @@ const CONFIG = {
   ENDPOINT: "https://script.google.com/macros/s/AKfycbwuh6xpNOjRe1nU7pJ71-wMrr5Pv_DswcQ_Z4yC088xAx0E8drowbvhipeQBPRNbgQ9lQ/exec",   // URL do Apps Script publicado (ver LEIA-ME). Vazio = formulário desativado, sem simular envio.
   VERSAO_AVISO: "v1-2026-11-11",
   YOUTUBE: "https://www.youtube.com/@BrunaJenifer-contabilidadepubl",
-  CHECKLIST: "https://drive.google.com/file/d/141_oUW2r4q2s7c3a3l4gCaZR1EYDSV3-/view"
+  CHECKLIST: "https://drive.google.com/file/d/141_oUW2r4q2s7c3a3l4gCaZR1EYDSV3-/view",
+  AULA_LINK: ""   // link da transmissão no YouTube (07/12). Vazio = mostra o canal e avisa que o link chega antes da aula.
 };
 /* ==================================================================== */
 document.querySelectorAll('.versao-aviso').forEach(el => el.textContent = CONFIG.VERSAO_AVISO);
@@ -505,7 +511,9 @@ document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e =
 
 const TEXTOS = {
   materiais: { rot: 'Checklist gratuito', tit: 'Checklist da virada do exercício', intro: 'Preencha o cadastro e baixe o checklist na hora.' },
-  aulas:     { rot: 'Aulas abertas', tit: 'Avise-me sobre aulas', intro: 'Registre seu interesse em aulas e atualizações sobre planejamento e orçamento público.' }
+  aulas:     { rot: 'Aulas abertas', tit: 'Avise-me sobre aulas', intro: 'Registre seu interesse em aulas e atualizações sobre planejamento e orçamento público.' },
+  aula_aberta: { rot: 'Aula aberta · grátis', tit: 'Aula aberta · 07/12, às 19h', intro: 'Ao vivo no YouTube. Faça sua inscrição para receber o link e o lembrete da aula.' },
+  lista_curso: { rot: 'Lista de espera', tit: 'Curso de encerramento do exercício', intro: 'Previsto para 15 e 16/12. Quem está na lista tem prioridade nas inscrições e recebe as informações primeiro.' }
 };
 const form = document.getElementById('form-cadastro');
 const st = document.getElementById('cad-status');
@@ -533,6 +541,10 @@ function abrirCadastro(tipo){
   abrirDialogo('dlg-cadastro');
 }
 document.querySelectorAll('[data-abrir]').forEach(b => b.addEventListener('click', () => abrirCadastro(b.dataset.abrir)));
+// links diretos: brunajenifer.github.io/#aula e /#lista-curso abrem o formulário já no assunto certo
+const ATALHOS = { '#aula': 'aula_aberta', '#aula-aberta': 'aula_aberta', '#lista-curso': 'lista_curso', '#curso': 'lista_curso', '#checklist': 'materiais' };
+function abrirPorHash(){ const t = ATALHOS[location.hash.toLowerCase()]; if (t) abrirCadastro(t); }
+window.addEventListener('hashchange', abrirPorHash); abrirPorHash();
 
 form.querySelectorAll('input,select').forEach(el => el.addEventListener('input', () => {
   if (el.getAttribute('aria-invalid') === 'true') { el.removeAttribute('aria-invalid'); const e = el.closest('.campo')?.querySelector('.erro-campo'); if (e) e.textContent = ''; }
@@ -580,7 +592,12 @@ form.addEventListener('submit', async e => {
     ultimosDados = { nome: payload.nome, email: payload.email, whatsapp: f.whatsapp.value, perfil: payload.perfil, instituicao: payload.instituicao, municipio_uf: payload.municipio_uf };
     st.className = 'status ok';
     const depois = document.getElementById('cad-depois'); depois.innerHTML = '';
-    if (origem === 'aulas') {
+    if (origem === 'aula_aberta') {
+      st.textContent = 'Inscrição confirmada! A aula é no dia 07/12, às 19h, ao vivo no YouTube.' + (CONFIG.AULA_LINK ? ' Ative o lembrete na página da transmissão.' : ' O link da transmissão será enviado antes da aula pelos canais que você autorizou e no grupo Time de Planejadores Públicos.');
+      depois.innerHTML = '<a class="btn btn-ouro" target="_blank" rel="noopener" href="'+(CONFIG.AULA_LINK || CONFIG.YOUTUBE)+'">'+(CONFIG.AULA_LINK ? 'Ativar o lembrete no YouTube' : 'Abrir o canal no YouTube')+'</a>';
+    } else if (origem === 'lista_curso') {
+      st.textContent = 'Você está na lista de espera do curso de encerramento do exercício. Quando as inscrições abrirem, você fica sabendo primeiro, pelos canais que autorizou.';
+    } else if (origem === 'aulas') {
       st.textContent = 'Interesse registrado. As aulas abertas ficam no canal do YouTube. A inscrição no canal é feita por você, lá no YouTube.';
       depois.innerHTML = '<a class="btn btn-ouro" target="_blank" rel="noopener" href="'+CONFIG.YOUTUBE+'">Abrir o canal no YouTube</a>';
     } else {

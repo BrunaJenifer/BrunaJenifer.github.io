@@ -140,6 +140,7 @@ fieldset{border:0;padding:0;margin:0}
 .check input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--verde)}
 .caixa-aut{background:var(--off);border-radius:12px;padding:12px 14px;margin-top:16px}
 .caixa-aut p{font-size:13px;color:var(--suave);margin:0 0 6px}
+.caixa-aut p.aviso-aut{color:var(--verde);font-weight:600;font-size:14px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .status{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:14px;display:none}
 .status.ok{display:block;background:#E6EFE6;color:#1E4A2C}
@@ -149,6 +150,7 @@ fieldset{border:0;padding:0;margin:0}
 .privacidade p,.privacidade li{font-size:14px}
 .link-inline{background:none;border:0;padding:0;color:var(--verde);text-decoration:underline;font:inherit;cursor:pointer}
 
+[hidden]{display:none!important}
 /* REVISÃO */
 .pendente{display:none}
 body[data-revisao="sim"] .pendente{display:block;border:2px dashed #C98A00;background:#FFF6DC;color:#5B4100;border-radius:10px;padding:10px 12px;font:500 13px/1.45 var(--sans);margin:12px 0;text-align:left}
@@ -178,7 +180,7 @@ body[data-revisao="sim"] .faixa-revisao{display:block;background:#C98A00;color:#
       </button>
       <button class="destaque" type="button" data-abrir="aula_aberta">
         <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg></span>
-        <span><strong>Aula aberta · 07/12 às 19h <span class="selo">Grátis</span></strong><small>Ao vivo no YouTube · faça sua inscrição</small></span><span class="seta" aria-hidden="true">›</span>
+        <span><strong>Aula aberta · 07/12 às 19h <span class="selo">Grátis</span></strong><small>3 decisões de dezembro que travam o orçamento de 2027 · ao vivo no YouTube</small></span><span class="seta" aria-hidden="true">›</span>
       </button>
       <a href="https://chat.whatsapp.com/BvfUEj4zFw5A23rh1yDtZR" target="_blank" rel="noopener">
         <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.3 5 2.6 5 5.8"/></svg></span>
@@ -421,10 +423,11 @@ body[data-revisao="sim"] .faixa-revisao{display:block;background:#C98A00;color:#
     <fieldset class="campo" id="extras"><legend>Também tenho interesse em <span class="opc">(opcional)</span></legend>
       <label class="check"><input type="checkbox" name="interesse_extra" value="materiais"> Outros materiais gratuitos</label>
       <label class="check"><input type="checkbox" name="interesse_extra" value="aulas"> Avisos de aulas abertas</label>
-      <label class="check"><input type="checkbox" name="interesse_extra" value="lista_curso"> Lista de espera do curso de encerramento do exercício (previsto para 15 e 16/12), com prioridade nas inscrições</label>
+      <label class="check"><input type="checkbox" name="interesse_extra" value="lista_curso"> Lista de espera do curso (15 e 16/12)</label>
     </fieldset>
 
     <div class="caixa-aut">
+      <p id="cad-aviso-aut" class="aviso-aut" hidden></p>
       <p>Seus dados serão usados para atender este pedido. As opções abaixo são opcionais e não mudam o atendimento.</p>
       <label class="check"><input type="checkbox" name="aut_email" value="sim"> Quero receber por e-mail conteúdos, avisos de aulas e ofertas de serviços e capacitações de Bruna Jenifer / BJ Consultoria.</label>
       <label class="check"><input type="checkbox" name="aut_whatsapp" value="sim"> Quero receber essas comunicações pelo WhatsApp.</label>
@@ -494,7 +497,7 @@ const CONFIG = {
   VERSAO_AVISO: "v1-2026-11-11",
   YOUTUBE: "https://www.youtube.com/@BrunaJenifer-contabilidadepubl",
   CHECKLIST: "https://drive.google.com/file/d/141_oUW2r4q2s7c3a3l4gCaZR1EYDSV3-/view",
-  AULA_LINK: ""   // link da transmissão no YouTube (07/12). Vazio = mostra o canal e avisa que o link chega antes da aula.
+  AULA_LINK: "https://www.youtube.com/live/inhS_D71h90"   // transmissão programada no YouTube (07/12, 19h)
 };
 /* ==================================================================== */
 document.querySelectorAll('.versao-aviso').forEach(el => el.textContent = CONFIG.VERSAO_AVISO);
@@ -510,10 +513,10 @@ document.querySelectorAll('[data-fechar]').forEach(b => b.addEventListener('clic
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
 
 const TEXTOS = {
-  materiais: { rot: 'Checklist gratuito', tit: 'Checklist da virada do exercício', intro: 'Preencha o cadastro e baixe o checklist na hora.' },
-  aulas:     { rot: 'Aulas abertas', tit: 'Avise-me sobre aulas', intro: 'Registre seu interesse em aulas e atualizações sobre planejamento e orçamento público.' },
-  aula_aberta: { rot: 'Aula aberta · grátis', tit: 'Aula aberta · 07/12, às 19h', intro: 'Ao vivo no YouTube. Faça sua inscrição para receber o link e o lembrete da aula.' },
-  lista_curso: { rot: 'Lista de espera', tit: 'Curso de encerramento do exercício', intro: 'Previsto para 15 e 16/12. Quem está na lista tem prioridade nas inscrições e recebe as informações primeiro.' }
+  materiais: { rot: 'Checklist gratuito', tit: 'Checklist da virada do exercício', intro: 'Preencha o cadastro e baixe o checklist na hora.', btn: 'Baixar o checklist' },
+  aulas:     { rot: 'Aulas abertas', tit: 'Avise-me sobre aulas', intro: 'Registre seu interesse em aulas e atualizações sobre planejamento e orçamento público.', btn: 'Enviar' },
+  aula_aberta: { rot: 'Aula aberta · grátis · 07/12, 19h', tit: '3 decisões de dezembro que travam o orçamento de 2027', intro: 'Ao vivo no YouTube. Leva 1 minuto: preencha nome, e-mail e perfil, e o link da aula aparece na hora.', btn: 'Garantir minha vaga', aviso: 'Marque e-mail ou WhatsApp abaixo para receber o lembrete no dia da aula.' },
+  lista_curso: { rot: 'Lista de espera', tit: 'Curso de encerramento do exercício', intro: 'Previsto para 15 e 16/12. Quem entra na lista tem prioridade nas inscrições e uma condição especial, exclusiva para a lista.', btn: 'Entrar na lista de espera', aviso: 'Marque e-mail ou WhatsApp abaixo para receber a abertura das inscrições e a condição especial.' }
 };
 const form = document.getElementById('form-cadastro');
 const st = document.getElementById('cad-status');
@@ -525,6 +528,8 @@ function abrirCadastro(tipo){
   document.getElementById('cad-rotulo').textContent = t.rot;
   document.getElementById('cad-titulo').textContent = t.tit;
   document.getElementById('cad-intro').textContent = t.intro;
+  btnEnviar.textContent = t.btn || 'Enviar';
+  const av = document.getElementById('cad-aviso-aut'); av.textContent = t.aviso || ''; av.hidden = !t.aviso;
   form.querySelectorAll('input[name=interesse_extra]').forEach(c => { const l = c.closest('label'); l.hidden = c.value === tipo; if (c.value === tipo) c.checked = false; });
   st.className = 'status'; st.textContent = '';
   document.getElementById('cad-depois').hidden = true; document.getElementById('cad-acoes').hidden = false;
@@ -593,10 +598,10 @@ form.addEventListener('submit', async e => {
     st.className = 'status ok';
     const depois = document.getElementById('cad-depois'); depois.innerHTML = '';
     if (origem === 'aula_aberta') {
-      st.textContent = 'Inscrição confirmada! A aula é no dia 07/12, às 19h, ao vivo no YouTube.' + (CONFIG.AULA_LINK ? ' Ative o lembrete na página da transmissão.' : ' O link da transmissão será enviado antes da aula pelos canais que você autorizou e no grupo Time de Planejadores Públicos.');
-      depois.innerHTML = '<a class="btn btn-ouro" target="_blank" rel="noopener" href="'+(CONFIG.AULA_LINK || CONFIG.YOUTUBE)+'">'+(CONFIG.AULA_LINK ? 'Ativar o lembrete no YouTube' : 'Abrir o canal no YouTube')+'</a>';
+      st.textContent = 'Vaga garantida! A aula é na segunda, 07/12, às 19h. Toque no botão abaixo e clique em "Notifique-me" no YouTube para ser avisado quando começar.';
+      depois.innerHTML = '<a class="btn btn-ouro" target="_blank" rel="noopener" href="'+(CONFIG.AULA_LINK || CONFIG.YOUTUBE)+'">'+(CONFIG.AULA_LINK ? 'Abrir a aula no YouTube' : 'Abrir o canal no YouTube')+'</a>';
     } else if (origem === 'lista_curso') {
-      st.textContent = 'Você está na lista de espera do curso de encerramento do exercício. Quando as inscrições abrirem, você fica sabendo primeiro, pelos canais que autorizou.';
+      st.textContent = 'Você está na lista de espera! Quando as inscrições abrirem, você fica sabendo primeiro e recebe a condição especial da lista, pelos canais que autorizou.';
     } else if (origem === 'aulas') {
       st.textContent = 'Interesse registrado. As aulas abertas ficam no canal do YouTube. A inscrição no canal é feita por você, lá no YouTube.';
       depois.innerHTML = '<a class="btn btn-ouro" target="_blank" rel="noopener" href="'+CONFIG.YOUTUBE+'">Abrir o canal no YouTube</a>';
@@ -610,7 +615,7 @@ form.addEventListener('submit', async e => {
     st.className = 'status err';
     st.textContent = err.message === 'espere' ? 'Você acabou de enviar um cadastro. Aguarde alguns segundos e tente de novo.'
       : 'Não foi possível salvar agora. Nada foi registrado. Tente de novo em instantes ou fale pelo WhatsApp (75) 9 9228-4849.';
-  } finally { btnEnviar.disabled = false; btnEnviar.textContent = 'Enviar'; }
+  } finally { btnEnviar.disabled = false; btnEnviar.textContent = (TEXTOS[origem] && TEXTOS[origem].btn) || 'Enviar'; }
 });
 
 const formR = document.getElementById('form-retirar'), stR = document.getElementById('ret-status'), btnR = document.getElementById('ret-enviar');

@@ -120,9 +120,9 @@ const an=()=>{const r=T-(Date.now()-me.q0)/1000;if(r<=0)return fecha(4);$('sg').
 if(et==='fim'){const R=rank(),k=R.findIndex(x=>x.i===me.id)+1,oc=S.fim&&k<4&&(S.rev||0)<4-k;q.innerHTML=`<div class="cd1 dk"><h3>${me.tr?'Treino concluído':'Resultado de '+h(me.n)}</h3><div class="big">${pt(me.p)} pontos</div><p>${certas(me.a)} de 10 certas${!me.tr&&k&&R.length>1&&!oc?`. Você está em <b>${k}º lugar</b> entre ${R.length}.`:'.'}</p>${me.tr||net.on()?'':'<p class="nt">Sua pontuação entra no ranking assim que a internet voltar. Deixe esta tela aberta.</p>'}</div>${blocoRank()}<button class="b c" id="tre">Treinar de novo, sem valer pontos</button>`;$('tre').onclick=treino}}
 function treino(){const n=me.n||'Treino',g=me.tr?me.g:(me.n&&feitas(me.a)>=10?me:null);me={...novo(n),tr:1,g};me.o=mix(10,Math.random()+'');et='jogo';desafio();scrollTo(0,0)}
 /* mensagens do ranking */
-function msg(k,v){if(k==='state'){if(!v)return;semS=1;if((v.q||0)<=(S.q||0))return;const ant=S.s;S=v;ls.s('S',S);
+function msg(k,v){if(k==='state'){if(!v)return;semS=1;if((v.q||0)<=(S.q||0))return;const ant=S.s,af=!!S.fim;S=v;ls.s('S',S);
 if(me.n&&!me.tr){if(!me.s){me.s=S.s;envia()}else if(me.s!==S.s){const n=me.n;me=novo(n);ls.s('me',me);et='';if(vis==='desafio')desafio()}}
-if(vis==='telao')return telao();if(vis==='desafio'){if(et==='jogo')$('ps')&&($('ps').innerHTML=posi());else desafio();if(S.rev===3&&S.fim)festa()}if(ant!==S.s)pintaRank();return}
+if(vis==='telao')return telao();if(vis==='desafio'){if(et==='jogo')$('ps')&&($('ps').innerHTML=posi());else if(et==='nome'&&af===!!S.fim)pintaRank();else desafio();if(S.rev===3&&S.fim)festa()}if(ant!==S.s)pintaRank();return}
 if(k.startsWith('p/')){const i=k.slice(2);if(v&&typeof v.n==='string'&&/^[0-4-]{10}$/.test(v.a)&&v.p>=0&&v.p<=10000){const o=PL[i];if(o&&(o.s>+v.s||o.s===+v.s&&feitas(o.a)>feitas(v.a)))return;PL[i]={n:v.n.slice(0,24),s:+v.s,a:v.a,p:+v.p,t:+v.t||0}}else delete PL[i];clearTimeout(msg.t);msg.t=setTimeout(()=>vis==='telao'?telao():pintaRank(),150)}}
 function ui(){if(vis==='telao')telao();else pintaRank();if(net.on()&&!ui.k){ui.k=1;setTimeout(()=>{if(!semS&&S.s)net.pub('state',S)},5000)}}
 /* ---------- dados ---------- */
